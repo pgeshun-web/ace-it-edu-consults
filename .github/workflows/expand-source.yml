@@ -1,0 +1,41 @@
+name: Expand website source archive
+
+on:
+  push:
+    paths:
+      - "ace-it-source.zip"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  expand:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Expand website source
+        shell: bash
+        run: |
+          test -f ace-it-source.zip
+          mkdir -p /tmp/ace-it-source
+          unzip -q ace-it-source.zip -d /tmp/ace-it-source
+          source_root="$(dirname "$(find /tmp/ace-it-source -name package.json -type f -print -quit)")"
+          test -n "$source_root"
+          cp -a "$source_root"/. .
+          rm -f ace-it-source.zip
+
+      - name: Commit expanded source
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Add Ace It Edu Consults website source"
+            git push
+          fi
