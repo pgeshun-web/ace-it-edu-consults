@@ -1,8 +1,6 @@
 name: Import website source
 on:
   push:
-    paths:
-      - "ace-it-edu-consults-github-ready (1).zip"
   workflow_dispatch:
 permissions:
   contents: write
