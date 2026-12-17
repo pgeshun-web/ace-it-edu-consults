@@ -2,7 +2,7 @@ name: Import website source
 on:
   push:
     paths:
-      - "ace-it-edu-consults-github-ready.zip"
+      - "ace-it-edu-consults-github-ready (1).zip"
   workflow_dispatch:
 permissions:
   contents: write
@@ -13,13 +13,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Extract prepared website
         run: |
-          test -f ace-it-edu-consults-github-ready.zip
+          test -f ace-it-edu-consults-github-ready (1).zip
           mkdir -p /tmp/ace-it-source
-          unzip -q ace-it-edu-consults-github-ready.zip -d /tmp/ace-it-source
+          unzip -q ace-it-edu-consults-github-ready (1).zip -d /tmp/ace-it-source
           SOURCE_DIR="$(find /tmp/ace-it-source -mindepth 1 -maxdepth 1 -type d | head -n 1)"
           test -n "$SOURCE_DIR"
-          rsync -a --delete --exclude='.git' --exclude='ace-it-edu-consults-github-ready.zip' "$SOURCE_DIR"/ ./
-          rm -f ace-it-edu-consults-github-ready.zip
+          rsync -a --delete --exclude='.git' --exclude='ace-it-edu-consults-github-ready (1).zip' "$SOURCE_DIR"/ ./
+          rm -f ace-it-edu-consults-github-ready (1).zip
       - name: Commit extracted website
         run: |
           git config user.name "github-actions[bot]"
