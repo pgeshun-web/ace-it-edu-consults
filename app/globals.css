@@ -31,3 +31,7 @@
 .policy-content p { line-height: 1.8; }
 .policy-content .policy-warning { margin: 36px 0; padding: 18px 20px; border-left: 3px solid #d49a35; background: #fff8e9; border-radius: 8px; color: #60491e; }
 .policy-content .public-text-link { display: inline-block; margin-top: 18px; }
+
+/* Google Classroom-style join flow */
+.join-class-panel{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid #e4eaf3;border-radius:13px;padding:20px;margin:22px 0 28px;max-width:720px}.join-class-icon{width:43px;height:43px;flex-shrink:0;border-radius:11px;background:#edf2ff;color:#315be8;display:grid;place-items:center}.join-class-copy{flex:1;min-width:0}.join-class-copy h2{font:800 15px Manrope;margin:2px 0 5px}.join-class-copy p{font-size:10px;color:#8490a1;margin:0 0 13px}.join-class-controls{display:flex;gap:9px}.join-class-controls input{flex:1;min-width:0;border:1px solid #dfe6f0;border-radius:8px;padding:10px 12px;font-size:11px;letter-spacing:1px;text-transform:uppercase}.class-code-display{display:flex;align-items:center;gap:9px;flex-wrap:wrap;background:#f7f9fd;border:1px dashed #dce4f0;border-radius:8px;padding:9px 10px;margin:13px 0}.class-code-display>span{font-size:8px;letter-spacing:1px;color:#8995a5;font-weight:800}.class-code-display>strong{font:800 14px Manrope;letter-spacing:2px;color:#315be8;margin-right:auto}.class-code-display .secondary{padding:6px 9px}
+@media(max-width:600px){.join-class-panel{padding:15px;gap:11px}.join-class-controls{flex-direction:column}.join-class-controls .primary{width:100%}}
